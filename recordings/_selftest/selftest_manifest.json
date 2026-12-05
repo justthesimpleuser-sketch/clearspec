@@ -1,0 +1,17 @@
+{
+  "session": "selftest",
+  "duration_wall_s": 0.374,
+  "hop_ms": 500,
+  "target_sr": 16000,
+  "chunks": {
+    "mic": 4,
+    "sys": 4
+  },
+  "notes": [
+    "selftest: synthetic sources"
+  ],
+  "files": [
+    "selftest_mic.wav",
+    "selftest_sys.wav"
+  ]
+}

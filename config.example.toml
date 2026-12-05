@@ -1,0 +1,15 @@
+# Пример конфигурации call-transcribe. Скопируйте в config.toml и правьте.
+[recorder]
+mic_device = ""            # подстрока имени микрофона, "" = устройство по умолчанию
+sys_device = ""            # Windows: "Loopback" (WASAPI); Linux: имя monitor-стока,
+                           #   напр. "alsa_output.pci-0000_00_1f.3.analog-stereo.monitor"
+sample_rate = 48000        # нативная частота захвата (ресемплим в 16k сам)
+block_size = 960           # кадр PortAudio (~20 мс @48k)
+hop_ms = 500               # размер блока, передаваемого в ASR
+save_wav = true
+
+[paths]
+recordings_dir = "recordings"
+transcripts_dir = "transcripts"
+model_dir = "models"
+glossary_file = "glossary.txt"
