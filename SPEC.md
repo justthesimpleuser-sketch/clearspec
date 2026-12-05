@@ -51,11 +51,20 @@
 - Конфиг: имена устройств (подстроки), rate, block, hop, выходной формат.
 - Тест без железа: синтетические тон-генераторы вместо PortAudio.
 
-**M2. asr** (`app/asr.py`)
-- Обёртка GigaAM v3 ct2/conformer (или v2) через `gigaam` / локальный чекпойнт.
-- API: `recognize(samples16k) -> [(t0,t1,text)]`; long-audio режется VAD-окнами.
-- Hotwords: пост-обработка — словарь замен/подсказок `glossary.txt`
-  (`термин => каноническая форма`, плюс fuzzy-исправления частотных вариантов).
+**M2. asr** (`app/asr.py`, `app/glossary.py`, `app/vad.py`, `app/audio_io.py`,
+`app/download.py`) ✅ *готово, тесты зелёные*
+- Бэкенды с автодетектом: gigaam.v3.ASR → gigaam v2 → faster-whisper (fallback)
+  → NullBackend (тесты пайплайна без весов). Тесты гоняются на ToneBackend
+  (фейковый ASR по доминирующему тону) — контракт проверяется без torch.
+- API: `AsrEngine.recognize(samples16k) -> list[RawSeg]` (VAD-окна → модель →
+  merge → глоссарий); `AsrEngine.stream(Chunk16k) -> RawSeg|None` для живых
+  очередей recorder (машина состояний speech/pause, flush() на стопе).
+- VAD: энергетический (`vad.py`), адаптивный порог, окна ≤15 c.
+- Hotwords: `glossary.txt` (`вариант => канон`, whole-word замены + консервативный
+  fuzzy по Левенштейну). Падежи не чиним — добавляйте форму в файл.
+- Чтение WAV: `audio_io.read_wav` (любой sr/каналы → 16k mono float32).
+- Явная загрузка весов: `python -m app.download [--check]`, HF_HOME=Model_dir.
+- CLI проверки: `python -m app.asr recordings/x_mic.wav --glossary glossary.txt`
 - Одна модель на оба потока; поток ≠ говорящий (диаризация решает M3).
 
 **M3. diarize** (`app/diarize.py`)
