@@ -1,0 +1,17 @@
+{
+  "session": "pytest",
+  "duration_wall_s": 0.199,
+  "hop_ms": 250,
+  "target_sr": 16000,
+  "chunks": {
+    "mic": 4,
+    "sys": 4
+  },
+  "notes": [
+    "test"
+  ],
+  "files": [
+    "pytest_mic.wav",
+    "pytest_sys.wav"
+  ]
+}
